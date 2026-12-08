@@ -1,30 +1,34 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-Currently, we support security updates for the following versions:
+| Version | Supported |
+| --- | --- |
+| 0.1.x (current `master`) | Yes |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.1.x   | :white_check_mark: |
+This repository publishes a public website and a NewsAPI proxy. There are no older release branches.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-We take the security of LDMF seriously. If you believe you've found a security vulnerability, please follow these steps:
+Please do not open a public issue for a security problem.
 
-1. **Do not disclose the vulnerability publicly**
-2. **Email us** at security@yourdomain.com with details about the vulnerability
-3. Include steps to reproduce the issue
-4. If possible, provide suggestions for resolving the vulnerability
+Report it privately through GitHub:
 
-We will acknowledge receipt of your vulnerability report within 48 hours and send you regular updates about our progress. If you have not received a response within that time frame, please follow up to ensure we received your original message.
+[https://github.com/Hum2a/ldmf/security/advisories/new](https://github.com/Hum2a/ldmf/security/advisories/new)
 
-## Security Process
+If you cannot use advisories, contact Humza Butt ([@Hum2a](https://github.com/Hum2a)) with:
 
-1. Once a vulnerability report is received, we will assign it to a primary handler
-2. This person will coordinate the fix and release process
-3. We will validate the problem and determine its severity
-4. We will develop and test a fix
-5. We will release a patch as soon as possible depending on complexity
+- what is affected (page, route, or `server/index.js`)
+- steps to reproduce
+- the impact you expect
+- a suggested fix, if you have one
 
-Thank you for helping keep LDMF and our users safe! 
+You should receive an acknowledgement within a few days. If you do not, follow up on the same advisory.
+
+## What to include
+
+The news proxy returns upstream error text to clients and stores `NEWS_API_KEY` only in the host environment. Reports about leaked keys, open CORS, or anything that exposes that key are in scope. Do not include a live key in the report; redact it.
+
+## Disclosure
+
+Please give the maintainer time to ship a fix before writing about the issue in public. Credit is offered unless you ask to stay anonymous.

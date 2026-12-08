@@ -1,92 +1,178 @@
-# LDMF - Vue.js Application
+# LDMF
 
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
-![Vue](https://img.shields.io/badge/Vue.js-3.2.13-4FC08D?logo=vue.js&logoColor=white)
+**The public website for the Liberal Democrats Muslim Forum.**
 
-## 📋 Overview
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Vue 3](https://img.shields.io/badge/Vue.js-3.2-4FC08D?logo=vue.js&logoColor=white)](https://vuejs.org/)
+[![Live site](https://img.shields.io/badge/demo-ldmf.onrender.com-7957d5)](https://ldmf.onrender.com)
 
-LDMF is a modern web application built with Vue.js 3, designed to provide an intuitive and responsive user experience. 
+LDMF is a Vue 3 single-page site for the Liberal Democrats Muslim Forum. It presents the forum’s mission, campaigns, and a news section, and it includes a small Express service that proxies [NewsAPI](https://newsapi.org/) so the browser never holds an API key.
 
-## ✨ Features
+The running site is [https://ldmf.onrender.com](https://ldmf.onrender.com).
 
-- Built with Vue.js 3 for optimal performance
-- Responsive design for all device sizes
-- Utilizes FontAwesome icons for visual enhancement
-- Axios for efficient API communication
+## Contents
 
-## 🚀 Quick Start
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Deployment](#deployment)
+- [Contributing](#contributing)
+- [Licence](#licence)
+- [Contact](#contact)
+
+## Features
+
+- Home page with a hero, impact highlights, and the latest Liberal Democrat news
+- About, contact, and join pages
+- Campaign pages for climate, mental health, equality, education, Brexit, and housing
+- News list with search and category filters, loaded through the news proxy
+- Site search page
+- Mobile navigation
+- A dedicated Express API (`GET /api/news` and `GET /api/newss`) that calls NewsAPI server-side
+
+## Tech stack
+
+| Layer | Choice |
+| --- | --- |
+| UI | Vue 3, Vue Router 4, Font Awesome |
+| HTTP | Axios |
+| Build | Vue CLI 5, Babel, ESLint |
+| News API | Express 4, CORS, dotenv, NewsAPI |
+
+## Getting started
 
 ### Prerequisites
 
-- Node.js (v14.x or higher)
-- npm (v6.x or higher)
+- Node.js 18 or newer
+- npm 9 or newer
+- A [NewsAPI](https://newsapi.org/) key, only if you run the news server locally
 
-### Installation
+### Install
 
-1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/ldmf.git
+git clone https://github.com/Hum2a/ldmf.git
 cd ldmf
-```
-
-2. Install dependencies
-```bash
 npm install
 ```
 
-3. Start the development server
+The news server has its own dependencies:
+
+```bash
+cd server
+npm install
+```
+
+### Environment variables
+
+The Vue app does not read environment variables. News requests in the current source go to the hosted proxy at `https://lib-dem-news-server.onrender.com`.
+
+The Express server reads a local `.env` file (gitignored). Create `server/.env` with placeholders only:
+
+```bash
+NEWS_API_KEY=your_newsapi_key
+PORT=3000
+```
+
+`NEWS_API_KEY` is sent to NewsAPI. `PORT` defaults to `3000` when it is unset. Do not commit real keys.
+
+CORS on the server allows `GET` requests from `https://ldmf.onrender.com`. Change that origin in `server/index.js` if you serve the frontend from somewhere else.
+
+### Run
+
+In one terminal, from the repository root:
+
 ```bash
 npm run serve
 ```
 
-4. Access the application at `http://localhost:8080`
+Open [http://localhost:8080](http://localhost:8080).
 
-## 📦 Build for Production
+In another terminal, if you want the local news proxy:
 
-Compile and minify for production deployment:
 ```bash
-npm run build
+cd server
+node index.js
 ```
 
-## 🧪 Linting
+The proxy listens on port 3000. The Vue pages still call the hosted news URL until that address is pointed at your local server.
 
-Run linting checks and fix issues:
-```bash
-npm run lint
-```
+## Scripts
 
-## 🔧 Project Structure
+From the repository root:
+
+| Command | What it does |
+| --- | --- |
+| `npm run serve` | Vue CLI development server on port 8080 |
+| `npm run build` | Production build in `dist/` |
+| `npm run lint` | ESLint via Vue CLI (`plugin:vue/vue3-essential` and `eslint:recommended`) |
+
+From `server/`:
+
+| Command | What it does |
+| --- | --- |
+| `node index.js` | Start the NewsAPI proxy |
+
+There is no automated test suite.
+
+## Project structure
 
 ```
 ldmf/
-├── public/            # Static files
-├── src/               # Source code
-│   ├── assets/        # Images and resources
-│   ├── components/    # Vue components
-│   ├── plugins/       # Vue plugins
-│   ├── router/        # Vue Router configuration
-│   ├── styles/        # Global styles
-│   ├── App.vue        # Main application component
-│   └── main.js        # Application entry point
-├── server/            # Server-side code
-└── ...
+├── public/                 # index.html, favicon, robots.txt, sitemap, web manifest
+├── server/                 # Express news proxy
+│   └── index.js
+├── src/
+│   ├── assets/             # Logos and icons
+│   ├── components/
+│   │   ├── campaigns/      # Individual campaign pages
+│   │   └── pages/          # Home, about, news, contact, join, search
+│   ├── plugins/            # Font Awesome registration
+│   ├── router/router.js    # Client routes
+│   ├── App.vue
+│   └── main.js
+├── docs/                   # Architecture, development, and deployment notes
+└── vue.config.js
 ```
 
-## 🛡️ License
+### Routes
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+| Path | Page |
+| --- | --- |
+| `/` | Home |
+| `/about` | About the forum |
+| `/contact` | Contact |
+| `/join` | Join |
+| `/news` | News |
+| `/search` | Search |
+| `/campaigns` | Campaign index |
+| `/campaigns/climate-emergency` | Climate |
+| `/campaigns/mental-health` | Mental health |
+| `/campaigns/equality` | Equality |
+| `/campaigns/education` | Education |
+| `/campaigns/Brexit` | Brexit |
+| `/campaigns/housing` | Housing |
+| `/palestine-israel-war` | Palestine and Israel |
 
-## 👥 Contributing
+## Deployment
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+The frontend is published at [https://ldmf.onrender.com](https://ldmf.onrender.com). The news proxy the pages call is `https://lib-dem-news-server.onrender.com`.
 
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+Build the static site with `npm run build` and serve `dist/`. Run the API with `node index.js` and set `NEWS_API_KEY` (and `PORT` if the host does not set it) in the service environment. Render’s filesystem is ephemeral, so keep the key in the host’s environment settings, not in the repo.
 
-## 📞 Contact
+See [docs/deployment.md](docs/deployment.md) for the two-service layout.
 
-Project Link: [https://github.com/yourusername/ldmf](https://github.com/yourusername/ldmf)
+## Contributing
 
+See [CONTRIBUTING.md](CONTRIBUTING.md). Please follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports go through [SECURITY.md](SECURITY.md). Questions about using the project are in [SUPPORT.md](SUPPORT.md).
+
+## Licence
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE). Copyright (c) 2023 LDMF.
+
+## Contact
+
+Humza Butt — [GitHub @Hum2a](https://github.com/Hum2a)
+
+Repository: [https://github.com/Hum2a/ldmf](https://github.com/Hum2a/ldmf)
