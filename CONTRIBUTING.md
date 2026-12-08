@@ -1,73 +1,43 @@
 # Contributing to LDMF
 
-First off, thank you for considering contributing to LDMF! It's people like you that make LDMF such a great tool.
+Thanks for helping improve the Liberal Democrats Muslim Forum website.
 
 ## Code of Conduct
 
-By participating in this project, you are expected to uphold our [Code of Conduct](CODE_OF_CONDUCT.md).
+Participation is covered by the [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## How Can I Contribute?
+## Ways to contribute
 
-### Reporting Bugs
+### Bugs
 
-This section guides you through submitting a bug report for LDMF. Following these guidelines helps maintainers understand your report, reproduce the behavior, and find related reports.
+Open a bug report with the [bug template](.github/ISSUE_TEMPLATE/bug_report.yml). Include the page URL, what you did, what you expected, and the browser. A screenshot helps.
 
-- Use a clear and descriptive title
-- Describe the exact steps to reproduce the problem
-- Provide specific examples to demonstrate the steps
-- Describe the behavior you observed after following the steps
-- Explain which behavior you expected to see instead and why
-- Include screenshots and animated GIFs if possible
+### Features
 
-### Suggesting Enhancements
+Open a feature request with the [feature template](.github/ISSUE_TEMPLATE/feature_request.yml). Describe the visitor problem and the change you have in mind.
 
-This section guides you through submitting an enhancement suggestion for LDMF, including completely new features and minor improvements to existing functionality.
+### Pull requests
 
-- Use a clear and descriptive title
-- Provide a step-by-step description of the suggested enhancement
-- Describe the current behavior and explain which behavior you expected to see instead
-- Explain why this enhancement would be useful to most LDMF users
+1. Fork [Hum2a/ldmf](https://github.com/Hum2a/ldmf) and branch from `master`.
+2. Keep the change focused. Documentation-only edits do not need a production build.
+3. Run `npm run lint` when you touch Vue or JavaScript.
+4. Fill in the pull request template, including screenshots when the UI changes.
+5. There is no test suite. Describe how you checked the change.
 
-### Pull Requests
+Humza Butt ([@Hum2a](https://github.com/Hum2a)) reviews changes. `.github/CODEOWNERS` requests that review on every path.
 
-- Fill in the required template
-- Do not include issue numbers in the PR title
-- Include screenshots and animated GIFs in your pull request whenever possible
-- Follow the JavaScript and Vue.js styleguides
-- Include unit tests when adding new features
-- End all files with a newline
-- Avoid platform-dependent code
+## Commit messages
 
-## Styleguides
+- Present tense, imperative mood: “Add housing campaign link”.
+- Subject line of 72 characters or fewer.
+- Mention related issues in the body.
 
-### Git Commit Messages
+## Style
 
-- Use the present tense ("Add feature" not "Added feature")
-- Use the imperative mood ("Move cursor to..." not "Moves cursor to...")
-- Limit the first line to 72 characters or less
-- Reference issues and pull requests liberally after the first line
+JavaScript and Vue files follow the ESLint setup in `package.json` (Vue 3 essential rules and ESLint recommended). Match the Options API style already used in `src/components`.
 
-### JavaScript Styleguide
+Do not commit `.env` files, NewsAPI keys, or other secrets. See [docs/development.md](docs/development.md).
 
-All JavaScript code is linted with ESLint and follows the Vue.js style guide.
+## Security
 
-### Documentation Styleguide
-
-- Use [Markdown](https://daringfireball.net/projects/markdown)
-- Reference methods and classes in markdown with the custom `{@link Class#method}` syntax
-
-## Additional Notes
-
-### Issue and Pull Request Labels
-
-This section lists the labels we use to help us track and manage issues and pull requests.
-
-- `bug` - Issues that are bugs
-- `documentation` - Issues or PRs related to documentation
-- `duplicate` - Issues that are duplicates of other issues
-- `enhancement` - Issues for enhancements to existing features
-- `feature` - Issues for new features
-- `help wanted` - Issues where help is needed from the community
-- `question` - Issues that are questions or need clarification
-
-Thank you for contributing to LDMF! 
+Report vulnerabilities privately. See [SECURITY.md](SECURITY.md).

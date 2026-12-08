@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Hum2a/ldmf/security/advisories/new
+    about: Report a vulnerability in private. Do not open a public issue.
+  - name: Support
+    url: https://github.com/Hum2a/ldmf/blob/master/SUPPORT.md
+    about: How to get help running the site or the news proxy.
